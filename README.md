@@ -1,10 +1,10 @@
-# ☕ Coffee Finder
+# Code & Coffee Finder
 
 Coffee Finder is a front-end web application designed to help users discover coffee shops through an interactive map and location-based search.
 
 The project integrates geospatial APIs to provide a practical, responsive, and user-friendly experience, while maintaining a modular architecture suitable for long-term maintenance and growth.
 
----
+--- 
 
 ## Table of Contents
 
@@ -36,7 +36,7 @@ Coffee Finder enables users to:
 
 This repository was developed as a portfolio project with a strong focus on clean code practices, API integration, and modular JavaScript design.
 
----
+## Built with
 
 ## Key Features
 
@@ -46,7 +46,7 @@ This repository was developed as a portfolio project with a strong focus on clea
 - Favorite coffee shop persistence
 - Responsive and lightweight UI
 
----
+### Requirements
 
 ## Technology Stack
 
@@ -58,7 +58,7 @@ This repository was developed as a portfolio project with a strong focus on clea
 - **Geoapify Places API**
 - **Geoapify Geocoding API**
 
----
+1. Install dependencies:
 
 ## Architecture and Project Structure
 
@@ -102,12 +102,7 @@ Deployed version:
 
 ## Installation
 
-```bash
-git clone https://github.com/dany-datcom/coffee-finder.git
-cd coffee-finder
-npm install
-npm run dev
-```
+Vite prints the local URL in the terminal.
 
 ---
 
@@ -141,7 +136,7 @@ VITE_GEOAPIFY_API_KEY=your_geoapify_key
 - `npm run lint` — Run ESLint checks
 - `npm run lint:fix` — Run ESLint and auto-fix issues
 
----
+## Available scripts
 
 ## Quality and Development Standards
 
@@ -176,9 +171,24 @@ Contributions are welcome.
 3. Commit your changes
 4. Open a Pull Request with a clear description
 
----
+```text
+src/
+├── components/   Reusable interface components
+├── icons/        Icon helpers
+├── pages/        Discover, favorites, and about views
+├── services/     Sharing service
+├── state/        Application state
+├── styles/       CSS modules and design tokens
+├── utils/        Sorting, distance, travel-time, and loading helpers
+├── api.js        Geoapify and location services
+├── main.js       Hash-based navigation and app entry point
+├── map.js        Google Maps integration
+├── mapTheme.js   Map styling
+├── storage.js    Favorite persistence
+└── ui.js         Search-result rendering
+```
 
-## License
+## Notes
 
 This project currently has **no license file** in the repository.
 
