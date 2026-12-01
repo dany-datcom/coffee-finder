@@ -1,87 +1,93 @@
-# ☕ Coffee Finder
+# Code & Coffee Finder
 
-Coffee Finder is a front-end project developed for my portfolio. It allows users to discover coffee shops through an interactive map and location-based search experience.
+<p align="center">
+  <img src="./code%20%26%20coffe.jpg" alt="Code & Coffee logo" width="180" />
+</p>
 
-The application integrates the **Google Maps JavaScript API** and **Geoapify services** to display nearby cafés, search by city or location, and visualize results directly on the map.
+Find coffee shops for your next study or work session. Search by city, explore results on an interactive map, and save places you want to revisit.
 
-Built with **JavaScript**, **HTML**, **CSS**, and **Vite**, this project follows a modular structure with a focus on clean code, usability, and maintainability.
+**[Open the live demo](https://coffee-finder-mylk.onrender.com/)**
 
-## Live Demo
+![Code & Coffee Finder showing café results beside the interactive map](./public/assets/coffee-finder-home.png)
 
-You can view the deployed project here:
+## What you can do
 
-[Coffee Finder on Render](https://coffee-finder-mylk.onrender.com/)
+- Search for coffee shops by city or explore the map around your location.
+- See matching places as map markers and result cards, with distance estimates and approximate walking times.
+- Sort results by nearest, farthest, or name.
+- Save favorite places in your browser, open directions in Google Maps, and share a place.
+- Use GPS location when available, with an IP-based location fallback.
 
----
+## Built with
 
-## Features
-
-- Interactive Google Maps experience
-- Coffee shop search by city or location
-- Dynamic markers and info windows
-- Favorite coffee shop storage
-- Responsive and lightweight interface
-
----
-
-## Tech Stack
-
-- HTML5
-- CSS3
-- JavaScript ES Modules
+- Vanilla JavaScript (ES modules), HTML, and CSS
 - Vite
 - Google Maps JavaScript API
-- Geoapify Places API
-- Geoapify Geocoding API
+- Geoapify Places and Geocoding APIs
+- Browser Local Storage and Web Share APIs
 
----
+## Run locally
 
-## Project Structure
+### Requirements
+
+- Node.js and npm
+- A Geoapify API key
+- A Google Maps JavaScript API key restricted to your allowed website referrers and the Maps JavaScript API
+
+### Setup
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file in the project root and add your Geoapify key:
+
+   ```env
+   VITE_GEOAPIFY_KEY=your_geoapify_api_key
+   ```
+
+3. Configure your restricted Google Maps browser key for the application.
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+Vite prints the local URL in the terminal.
+
+> Browser API keys are visible to visitors by design. Restrict them by referrer and API in the provider console, and do not commit unrestricted keys.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Project structure
 
 ```text
 src/
-├── api.js
-├── map.js
-├── ui.js
-├── storage.js
-├── home.js
-├── main.js
-└── styles/
-    └── style.css
+├── components/   Reusable interface components
+├── icons/        Icon helpers
+├── pages/        Discover, favorites, and about views
+├── services/     Sharing service
+├── state/        Application state
+├── styles/       CSS modules and design tokens
+├── utils/        Sorting, distance, travel-time, and loading helpers
+├── api.js        Geoapify and location services
+├── main.js       Hash-based navigation and app entry point
+├── map.js        Google Maps integration
+├── mapTheme.js   Map styling
+├── storage.js    Favorite persistence
+└── ui.js         Search-result rendering
 ```
-
----
-
-## Getting Started
-
-### Prerequisites
-- Node.js
-- npm
-
-### Installation
-
-```bash
-git clone https://github.com/dany-datcom/coffee-finder.git
-cd coffee-finder
-npm install
-npm run dev
-```
-
-### Scripts
-- `npm run dev` — start the development server
-- `npm run build` — create a production build
-- `npm run preview` — preview the production build locally
-- `npm run lint` — run ESLint
-- `npm run lint:fix` — run ESLint and automatically fix issues
-
----
 
 ## Notes
 
-This project was created as part of my portfolio to demonstrate front-end development skills, API integration, and modular JavaScript architecture.
-
----
-
-## License
-
-No license has been added yet.
+- Distance is calculated as a straight-line estimate; walking time is an approximation, not a route duration.
+- A license has not yet been added. Add one before granting permission for others to reuse the project.
