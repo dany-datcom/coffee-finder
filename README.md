@@ -1,74 +1,175 @@
 # Code & Coffee Finder
 
-<p align="center">
-  <img src="./code%20%26%20coffe.jpg" alt="Code & Coffee logo" width="180" />
-</p>
+Coffee Finder is a front-end web application designed to help users discover coffee shops through an interactive map and location-based search.
 
-Find coffee shops for your next study or work session. Search by city, explore results on an interactive map, and save places you want to revisit.
+The project integrates geospatial APIs to provide a practical, responsive, and user-friendly experience, while maintaining a modular architecture suitable for long-term maintenance and growth.
 
-**[Open the live demo](https://coffee-finder-mylk.onrender.com/)**
+--- 
 
-![Code & Coffee Finder showing café results beside the interactive map](./public/assets/coffee-finder-home.png)
+## Table of Contents
 
-## What you can do
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [Architecture and Project Structure](#architecture-and-project-structure)
+- [Live Demo](#live-demo)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Environment Configuration](#environment-configuration)
+- [Available Scripts](#available-scripts)
+- [Quality and Development Standards](#quality-and-development-standards)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
 
-- Search for coffee shops by city or explore the map around your location.
-- See matching places as map markers and result cards, with distance estimates and approximate walking times.
-- Sort results by nearest, farthest, or name.
-- Save favorite places in your browser, open directions in Google Maps, and share a place.
-- Use GPS location when available, with an IP-based location fallback.
+---
+
+## Overview
+
+Coffee Finder enables users to:
+
+- Search coffee shops by city or location
+- Visualize nearby cafés on an interactive map
+- Explore results with dynamic markers and information windows
+- Save favorite coffee shops for quick access
+
+This repository was developed as a portfolio project with a strong focus on clean code practices, API integration, and modular JavaScript design.
 
 ## Built with
 
-- Vanilla JavaScript (ES modules), HTML, and CSS
-- Vite
-- Google Maps JavaScript API
-- Geoapify Places and Geocoding APIs
-- Browser Local Storage and Web Share APIs
+## Key Features
 
-## Run locally
+- Interactive map experience powered by Google Maps
+- Location- and city-based coffee shop search
+- Dynamic markers and info windows
+- Favorite coffee shop persistence
+- Responsive and lightweight UI
 
 ### Requirements
 
-- Node.js and npm
-- A Geoapify API key
-- A Google Maps JavaScript API key restricted to your allowed website referrers and the Maps JavaScript API
+## Technology Stack
 
-### Setup
+- **HTML5**
+- **CSS3**
+- **JavaScript (ES Modules)**
+- **Vite**
+- **Google Maps JavaScript API**
+- **Geoapify Places API**
+- **Geoapify Geocoding API**
 
 1. Install dependencies:
 
-   ```bash
-   npm install
-   ```
+## Architecture and Project Structure
 
-2. Create a `.env` file in the project root and add your Geoapify key:
+The project follows a modular front-end architecture:
 
-   ```env
-   VITE_GEOAPIFY_KEY=your_geoapify_api_key
-   ```
+```text
+src/
+├── api.js
+├── map.js
+├── ui.js
+├── storage.js
+├── home.js
+├── main.js
+└── styles/
+    └── style.css
+```
 
-3. Configure your restricted Google Maps browser key for the application.
-4. Start the development server:
+### Module responsibilities
 
-   ```bash
-   npm run dev
-   ```
+- **api.js**: integration with external APIs (Geoapify, etc.)
+- **map.js**: map initialization, markers, and map interactions
+- **ui.js**: rendering and UI behavior
+- **storage.js**: favorites persistence and local storage logic
+- **home.js / main.js**: app bootstrap and page-level orchestration
+
+---
+
+## Live Demo
+
+Deployed version:  
+[Coffee Finder on Render](https://coffee-finder-mylk.onrender.com/)
+
+---
+
+## Prerequisites
+
+- **Node.js** (LTS recommended)
+- **npm**
+
+---
+
+## Installation
 
 Vite prints the local URL in the terminal.
 
-> Browser API keys are visible to visitors by design. Restrict them by referrer and API in the provider console, and do not commit unrestricted keys.
+---
+
+## Environment Configuration
+
+This project depends on third-party APIs.  
+Before running in development or production, ensure required API keys are configured.
+
+Recommended approach:
+
+1. Create a `.env` file in the project root.
+2. Define environment variables for API keys.
+3. Access them through Vite conventions (`import.meta.env`).
+
+Example:
+
+```bash
+VITE_GOOGLE_MAPS_API_KEY=your_google_maps_key
+VITE_GEOAPIFY_API_KEY=your_geoapify_key
+```
+
+> Important: Never commit real API keys to the repository.
+
+---
+
+## Available Scripts
+
+- `npm run dev` — Start development server
+- `npm run build` — Create production build
+- `npm run preview` — Preview production build locally
+- `npm run lint` — Run ESLint checks
+- `npm run lint:fix` — Run ESLint and auto-fix issues
 
 ## Available scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
+## Quality and Development Standards
 
-## Project structure
+- Modular JavaScript architecture
+- Separation of concerns (API, map logic, UI, storage)
+- Linting support with ESLint
+- Responsive-first UI approach
+- Maintainable and portfolio-ready codebase
+
+---
+
+## Roadmap
+
+- [ ] Add advanced filters (rating, distance, open-now)
+- [ ] Add robust error/loading states
+- [ ] Add unit tests for key modules
+- [ ] Add end-to-end tests for critical flows
+- [ ] Improve accessibility (WCAG-focused enhancements)
+- [ ] Add CI pipeline for lint/build validation
+
+---
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+3. Commit your changes
+4. Open a Pull Request with a clear description
 
 ```text
 src/
@@ -89,5 +190,14 @@ src/
 
 ## Notes
 
-- Distance is calculated as a straight-line estimate; walking time is an approximation, not a route duration.
-- A license has not yet been added. Add one before granting permission for others to reuse the project.
+This project currently has **no license file** in the repository.
+
+For professional/open collaboration, adding an MIT license is recommended.  
+If you want, I can prepare a `LICENSE` file (MIT) and a short update for this section.
+
+---
+
+## Author
+
+**Dany Datcom**  
+GitHub: [@dany-datcom](https://github.com/dany-datcom)
