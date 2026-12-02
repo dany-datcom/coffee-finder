@@ -17,7 +17,7 @@ Coffee Finder is a location-based web app for discovering coffee shops on an int
 
 ![Coffee Finder showing search results and an interactive map](./public/assets/coffee-finder-home.png)
 
-## Overview
+![Discover screen with café results, distance estimates, and the interactive map](./public/assets/coffee-finder-home.png)
 
 Coffee Finder is a single-page application built with HTML, CSS, and vanilla JavaScript ES modules. A hash-based router switches between the Discover, Favorites, and About views without a full page reload.
 
