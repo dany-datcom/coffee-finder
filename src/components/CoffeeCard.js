@@ -8,7 +8,6 @@
 import { formatDistance } from "../utils/distance.js";
 import { formatTravelTime } from "../utils/travelTime.js";
 import { createActionBar } from "./actionBar.js";
-import { saveFavorite } from "../storage.js";
 import { focusPlace, highlightMarker } from "../map.js";
 import {sharePlace} from "../services/shareService.js";
 import { getMapMode, getActivePlace } from "../state/appState.js";
