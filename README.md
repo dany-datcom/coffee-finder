@@ -1,8 +1,6 @@
 # Code & Coffee Finder
 
-<p align="center">
-  <img src="./code%20%26%20coffe.jpg" alt="Code & Coffee logo" width="180" />
-</p>
+Coffee Finder is a location-based web app for discovering coffee shops on an interactive map. Search for a city or place, explore nearby results, compare distance estimates, and save favorites.
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=111" alt="JavaScript ES modules" />
@@ -11,63 +9,84 @@
   <img src="https://img.shields.io/badge/Places-Geoapify-6B4EFF" alt="Geoapify Places and Geocoding" />
 </p>
 
-> A location-based coffee shop finder for people looking for their next place to work, study, or take a break.
-
 <p align="center">
   <a href="https://coffee-finder-mylk.onrender.com/"><strong>Open the live demo</strong></a>
 </p>
 
-## Product preview
+## Preview
 
-The Discover screen keeps the search results and interactive map together. Select a result to focus its map marker, or move the map to explore another area.
+![Coffee Finder showing search results and an interactive map](./public/assets/coffee-finder-home.png)
 
 ![Discover screen with café results, distance estimates, and the interactive map](./public/assets/coffee-finder-home.png)
 
-## What the app does
+Coffee Finder is a single-page application built with HTML, CSS, and vanilla JavaScript ES modules. A hash-based router switches between the Discover, Favorites, and About views without a full page reload.
 
-### Find coffee shops
+The Discover view combines coffee shop result cards with a Google Map. Search for a location or use the browser's location, then select a card or marker to focus the corresponding place.
 
-- Search by city or place name using Geoapify geocoding.
-- Start from the device's location when permission is available; fall back to an IP-based estimate when it is not.
-- Discover cafés within the visible map area, then pan or zoom to search a different area.
+## Features
 
-### Explore and compare results
-
-- See cafés as both result cards and custom markers on Google Maps.
-- Select a card or marker to focus the corresponding place in both views.
-- Sort by nearest, farthest, or name.
-- View straight-line distance estimates and approximate walking times.
-
-### Save and share places
-
-- Save favorites in browser storage and revisit them on the Favorites page.
+- Search for a city or place using Geoapify geocoding.
+- Use browser geolocation, with an IP-based location estimate as a fallback.
+- Explore coffee shops around the visible map area as the map is moved or zoomed.
+- View places as result cards and custom Google Maps markers, with map info windows.
+- Sort results by nearest, farthest, or name.
+- Compare straight-line distance estimates and approximate walking times.
+- Save and remove favorites using browser Local Storage.
 - Open directions in Google Maps.
-- Share a place with the browser's native share sheet, or copy a share message when sharing is unavailable.
+- Share a place with the Web Share API or copy a share message when available.
 
-## How it works
+## Architecture
 
-The app is a small single-page application built with native JavaScript modules. Hash-based routes switch between Discover, Favorites, and About without a page reload.
-
-1. The location and search services resolve a place or user location.
-2. Geoapify returns café data, which the app normalizes into a consistent place shape.
-3. The map module renders markers and searches again when the map viewport changes.
-4. The UI renders result cards, loading placeholders, and empty states.
-5. Shared application state keeps search results, sorting, and selected-place focus in sync.
-
-Favorites are stored locally in the browser; they are not synced to an account or across devices.
+- `src/main.js` handles hash-based navigation and application startup.
+- `src/pages/` contains the Discover, Favorites, and About views.
+- `src/api.js` handles Geoapify requests and browser/IP location lookup.
+- `src/map.js` manages Google Maps, markers, and viewport-triggered searches.
+- `src/state/appState.js` stores shared application state.
+- `src/components/` contains reusable interface components.
+- `src/ui.js` renders search results and map status.
+- `src/storage.js` reads and writes favorite places in Local Storage.
+- `src/services/` and `src/utils/` contain sharing and common helper logic.
+- `src/styles/` contains the application stylesheets.
 
 ## Technology
 
-| Area | Tools |
+| Area | Technologies |
 | --- | --- |
-| UI | HTML, CSS, vanilla JavaScript (ES modules) |
+| Frontend | HTML, CSS, vanilla JavaScript (ES modules) |
 | Development and build | Vite |
 | Maps | Google Maps JavaScript API |
-| Places and geocoding | Geoapify Places and Geocoding APIs |
-| Location | Browser Geolocation API and Geoapify IP location |
+| Places and geocoding | Geoapify Places, Geocoding, and IP location APIs |
+| Location | Browser Geolocation API |
 | Persistence | Browser Local Storage |
-| Sharing | Web Share API with clipboard fallback |
+| Sharing | Web Share API and Clipboard API |
 | Icons | Lucide |
+
+## Project structure
+
+```text
+.
+├── public/
+│   └── assets/           Screenshots, map markers, and technology icons
+├── src/
+│   ├── components/       Reusable interface components
+│   ├── icons/            Icon helpers
+│   ├── pages/            Discover, Favorites, and About views
+│   ├── services/         Sharing service
+│   ├── state/            Shared application state
+│   ├── styles/           CSS stylesheets
+│   ├── utils/            Distance, sorting, loading, and search helpers
+│   ├── api.js            Geoapify and location services
+│   ├── main.js           Application entry point and router
+│   ├── map.js            Google Maps integration
+│   ├── mapTheme.js       Map styling
+│   ├── storage.js        Favorite persistence
+│   └── ui.js             Search-result rendering
+├── .env.example          Environment variable template
+├── eslint.config.js      ESLint configuration
+├── index.html            HTML entry point
+├── package.json          Scripts and dependencies
+└── vite.config.js        Vite configuration
+```
 
 ## Run locally
 
@@ -79,26 +98,28 @@ Favorites are stored locally in the browser; they are not synced to an account o
 
 ### Setup
 
-1. Install dependencies:
+1. Install the dependencies:
 
    ```bash
    npm install
    ```
 
-2. Create a `.env` file in the project root and add your Geoapify key:
+2. Copy `.env.example` to `.env` and provide your keys:
 
    ```env
    VITE_GEOAPIFY_KEY=your_geoapify_api_key
+   VITE_GOOGLE_MAPS_KEY=your_google_maps_browser_key
    ```
 
-3. Configure your Google Maps browser key in the Maps script in `index.html`. Use a key restricted by HTTP referrer and API in Google Cloud; browser keys are visible to visitors and must not be treated as secrets.
-4. Start the development server:
+   Vite includes `VITE_` variables in the client-side app, so these keys are visible to visitors. Restrict them in their provider dashboards by website/referrer, API, and quota. Do not use unrestricted credentials or commit `.env`.
+
+3. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-Vite prints the local URL in the terminal.
+Vite prints the local development URL in the terminal.
 
 ## Available scripts
 
@@ -108,30 +129,29 @@ Vite prints the local URL in the terminal.
 | `npm run build` | Create a production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
+| `npm run lint:fix` | Run ESLint and apply automatic fixes |
 
-## Codebase map
+There is currently no automated test script or test suite in the repository.
 
-```text
-src/
-├── components/   Reusable interface components
-├── icons/        Icon helpers
-├── pages/        Discover, favorites, and about views
-├── services/     Sharing service
-├── state/        Application state
-├── styles/       CSS modules and design tokens
-├── utils/        Sorting, distance, travel-time, and loading helpers
-├── api.js        Geoapify and location services
-├── main.js       Hash-based navigation and app entry point
-├── map.js        Google Maps integration
-├── mapTheme.js   Map styling
-├── storage.js    Favorite persistence
-└── ui.js         Search-result rendering
-```
+## Limitations
 
-## Current scope and limitations
+- Distances are straight-line estimates. Walking times are approximate and are not calculated from a navigation route.
+- Search results and place details depend on Geoapify data and request limits.
+- Amenity filters for WiFi, outlets, noise, and seating are not implemented.
+- Favorites are stored in the current browser and are not synced across devices.
+- The main discovery layout has limited viewport-specific styling and needs further small-screen validation.
+- The repository does not currently include a license.
 
-- Distance is calculated as a straight line. Walking time is an estimate based on distance, not a route from a navigation service.
-- Café details and availability depend on the Geoapify data returned for each location.
-- WiFi, outlet, noise, and seating filters are not currently implemented.
-- Favorites are local to the current browser.
-- A license has not yet been added. Add one before granting permission for others to reuse the project.
+## Planned improvements
+
+- Add automated tests for key search, state, and location behavior.
+- Refine and validate the layout on smaller screens.
+- Consider amenity filters if reliable amenity data becomes available.
+
+## Deployment
+
+The existing live demo is hosted at [coffee-finder-mylk.onrender.com](https://coffee-finder-mylk.onrender.com/). No deployment configuration or workflow is checked into this repository. A deployment needs both API keys provided as build-time environment variables; browser keys remain visible in the published client and should be restricted at their providers.
+
+## Author
+
+[Dany Datcom](https://github.com/dany-datcom)

@@ -27,9 +27,8 @@ export function renderAboutPage() {
         <div>
           <h2>What is Code & Coffee Finder?</h2>
           <p>
-            Finding a reliable spot to code shouldn't be a gamble. Code & Coffee Finder helps remote developers, 
-            students, and tech workers discover coffee shops tailored to their workflow—filtering by high-speed WiFi, 
-            power outlet availability, quiet atmospheres, and high-quality coffee.
+            Code & Coffee Finder helps remote workers, students, and others discover coffee shops by searching a location,
+            exploring an interactive map, comparing distance estimates, and saving favorites.
           </p>
         </div>
       </section>
@@ -50,8 +49,8 @@ export function renderAboutPage() {
           </div>
           <div class="feature-card">
             <i data-lucide="sliders" class="feature-icon"></i>
-            <h3>Amenity Filters</h3>
-            <p>Filter venues by WiFi speed, power outlets, noise level, and seat availability.</p>
+            <h3>Map-Area Search</h3>
+            <p>Explore coffee shops around the visible map area as you pan or zoom.</p>
           </div>
           <div class="feature-card">
             <i data-lucide="heart" class="feature-icon"></i>
@@ -60,13 +59,13 @@ export function renderAboutPage() {
           </div>
           <div class="feature-card">
             <i data-lucide="navigation" class="feature-icon"></i>
-            <h3>Real-Time Distance</h3>
-            <p>Calculate exact distance and estimated travel time from your current location.</p>
+            <h3>Distance Estimates</h3>
+            <p>Compare straight-line distances and approximate walking times from the selected location.</p>
           </div>
           <div class="feature-card">
             <i data-lucide="globe" class="feature-icon"></i>
-            <h3>Multi-City Support</h3>
-            <p>Seamlessly discover laptop-friendly cafes across major global tech hubs.</p>
+            <h3>Search and Sorting</h3>
+            <p>Search for a city or place, then sort results by nearest, farthest, or name.</p>
           </div>
         </div>
       </section>
@@ -86,7 +85,7 @@ export function renderAboutPage() {
             <i data-lucide="map-pin" class="tech-icon"></i>
             <div>
               <strong>Google Maps API</strong>
-              <span>Interactive Mapping & Places</span>
+              <span>Interactive Mapping</span>
             </div>
           </div>
           <div class="tech-badge">
@@ -107,7 +106,7 @@ export function renderAboutPage() {
             <i data-lucide="smartphone" class="tech-icon"></i>
             <div>
               <strong>Responsive CSS3</strong>
-              <span>Mobile-First Fluid Layouts</span>
+              <span>Component and layout styling</span>
             </div>
           </div>
         </div>

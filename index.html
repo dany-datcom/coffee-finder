@@ -8,23 +8,23 @@
 
   <!-- Primary Meta Tags -->
   <meta name="title" content="Code & Coffee Finder ☕" />
-  <meta name="description" content="Find the best coffee shops to study, work, or code with high-speed WiFi, power outlets, and great atmosphere." />
-  <meta name="keywords" content="coffee shops, remote work, wifi, power outlets, coding cafes, study spots" />
+  <meta name="description" content="Search for coffee shops by location, explore an interactive map, compare distance estimates, and save favorites." />
+  <meta name="keywords" content="coffee shops, location search, interactive map, coffee shop favorites, study spots" />
   <meta name="author" content="Dany Datcom" />
   <meta name="theme-color" content="#064E3B" />
 
   <!-- Open Graph / Facebook / LinkedIn -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://codeandcoffee.app/" />
+  <meta property="og:url" content="https://coffee-finder-mylk.onrender.com/" />
   <meta property="og:title" content="Code & Coffee Finder ☕" />
-  <meta property="og:description" content="Discover remote-work friendly coffee shops with reliable WiFi, power outlets, and great coffee." />
-  <meta property="og:image" content="https://codeandcoffee.app/og-image.png" />
+  <meta property="og:description" content="Search for coffee shops by location, explore an interactive map, compare distance estimates, and save favorites." />
+  <meta property="og:image" content="https://coffee-finder-mylk.onrender.com/assets/coffee-finder-home.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Code & Coffee Finder ☕" />
-  <meta name="twitter:description" content="Discover remote-work friendly coffee shops with reliable WiFi, power outlets, and great coffee." />
-  <meta name="twitter:image" content="https://codeandcoffee.app/og-image.png" />
+  <meta name="twitter:description" content="Search for coffee shops by location, explore an interactive map, compare distance estimates, and save favorites." />
+  <meta name="twitter:image" content="https://coffee-finder-mylk.onrender.com/assets/coffee-finder-home.png" />
 
   <!-- Dynamic SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>" />
@@ -35,9 +35,9 @@
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Google Maps JavaScript API (Cargado con defer y parámetros recomendados por Google) -->
+  <!-- Google Maps JavaScript API (loaded with defer and async loading) -->
   <script 
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyACnb-PSZ2fE_Cop1HYAizvZoqu82G23qI&libraries=places&loading=async" 
+    src="https://maps.googleapis.com/maps/api/js?key=%VITE_GOOGLE_MAPS_KEY%&libraries=places&loading=async"
     defer>
   </script>
 </head>
@@ -68,7 +68,7 @@
     <!-- Dynamically rendered footer -->
   </footer>
 
-  <!-- Application entry point (se ejecuta de último gracias a type="module") -->
+  <!-- Application entry point (runs after parsing because it is a module) -->
   <script type="module" src="/src/main.js"></script>
 </body>
 

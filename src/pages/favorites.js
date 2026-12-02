@@ -91,14 +91,9 @@ function setupFavoritesEvents() {
       const lat = place.geocodes?.main?.latitude;
       const lng = place.geocodes?.main?.longitude;
 
-      let destinationUrl = "";
-      if (lat && lng) {
-        destinationUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-      } else {
-        // Fallback search by name and address if coordinates are missing
-        const query = encodeURIComponent(`${place.name} ${place.address || ""}`);
-        destinationUrl = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
-      }
+      const destinationUrl = lat && lng
+        ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+        : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.name} ${place.address || ""}`)}`;
 
       window.open(destinationUrl, "_blank");
       return;
